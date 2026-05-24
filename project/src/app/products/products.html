@@ -1,0 +1,112 @@
+
+<div class="products-div">
+    <div class="container">
+        <div class="product-header">
+            <div>
+                <span>Catalog</span>
+                <h2>Our Best Products</h2>
+            </div>
+            <button class="filter-toggle" type="button" (click)="toggleFilters()">
+                {{ isFilterOpen() ? 'Close filters' : 'Filters' }}
+            </button>
+            @if (productsList()) {
+            <p>{{ productsList().total }} products</p>
+            }
+        </div>
+        <div class="products-layout">
+            <aside class="filters" [class.open]="isFilterOpen()">
+                <form (ngSubmit)="applyFilters()">
+                    <label>
+                        Search
+                        <input type="search" name="keywords" placeholder="Laptop, phone..." [(ngModel)]="filters.keywords">
+                    </label>
+
+                    <label>
+                        Category
+                        <select name="category_id" [(ngModel)]="filters.category_id">
+                            <option value="">All categories</option>
+                            @for (category of categories(); track category.id) {
+                                <option [value]="category.id">{{ category.name }}</option>
+                            }
+                        </select>
+                    </label>
+
+                    <label>
+                        Brand
+                        <select name="brand" [(ngModel)]="filters.brand">
+                            <option value="">All brands</option>
+                            @for (brand of brands(); track brand) {
+                                <option [value]="brand">{{ brand }}</option>
+                            }
+                        </select>
+                    </label>
+
+                    <label>
+                        Minimum rating
+                        <select name="rating" [(ngModel)]="filters.rating">
+                            <option value="">Any rating</option>
+                            <option value="5">5 stars</option>
+                            <option value="4">4+ stars</option>
+                            <option value="3">3+ stars</option>
+                            <option value="2">2+ stars</option>
+                            <option value="1">1+ stars</option>
+                        </select>
+                    </label>
+
+                    <div class="price-row-filter">
+                        <label>
+                            Min price
+                            <input type="number" name="price_min" min="1" placeholder="0" [(ngModel)]="filters.price_min">
+                        </label>
+                        <label>
+                            Max price
+                            <input type="number" name="price_max" min="1" placeholder="3000" [(ngModel)]="filters.price_max">
+                        </label>
+                    </div>
+
+                    <label>
+                        Sort by
+                        <select name="sort_by" [(ngModel)]="filters.sort_by">
+                            <option value="price">Price</option>
+                            <option value="rating">Rating</option>
+                            <option value="title">Title</option>
+                            <option value="issue_date">Newest</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Direction
+                        <select name="sort_direction" [(ngModel)]="filters.sort_direction">
+                            <option value="asc">Low to high</option>
+                            <option value="desc">High to low</option>
+                        </select>
+                    </label>
+
+                    <div class="filter-actions">
+                        <button type="submit">Apply</button>
+                        <button type="button" (click)="resetFilters()">Reset</button>
+                    </div>
+                </form>
+            </aside>
+
+            <div class="products-content">
+                @if (productsList()) {
+                    <div class="products-grid">
+                        @for (item of productsList().products; track item._id) {
+                            <app-product-card [product]="item"></app-product-card>
+                        } @empty {
+                            <div class="empty-products">No products found.</div>
+                        }
+                    </div>
+                    <div class="pagination">
+                        <button type="button" (click)="prevPage()" [disabled]="pageIndex() === 1">Prev</button>
+                        <span>Page {{ pageIndex() }}</span>
+                        <button type="button" (click)="nextPage()" [disabled]="pageIndex() * pageSize() >= productsList().total">Next</button>
+                    </div>
+                } @else {
+                    <div class="empty-products">Loading products...</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+@if (product) {
+  <article class="product-card">
+    <div class="image-box">
+      @if (product.price.discountPercentage > 0) {
+        <span class="discount">-{{ product.price.discountPercentage }}%</span>
+      }
+
+      <a [routerLink]="['/products', product._id]" aria-label="Open product details">
+        <img [src]="product.thumbnail" [alt]="product.title" />
+      </a>
+    </div>
+    <div class="cart-body">
+      <div class="cart-top">
+        <span class="category">{{ product.category.name }}</span>
+        <span class="rating">{{ product.rating }}</span>
+      </div>
+      <h2 class="p-title">
+        <a [routerLink]="['/products', product._id]">{{ product.title }}</a>
+      </h2>
+      <p class="description">{{ product.description }}</p>
+      <div class="meta">
+        <span class="brand">Brand: {{ product.brand }}</span>
+        <span class="warranty">Warranty: {{ product.warranty }} years</span>
+      </div>
+      @if (product.stock > 0) {
+        <span class="stock-badge in-stock">{{ product.stock }} in stock</span>
+      } @else {
+        <span class="stock-badge out-stock">out of stock</span>
+      }
+      <div class="price-row">
+        <div>
+          <strong>{{ product.price.current }} {{ product.price.currency }}</strong>
+          @if (product.price.beforeDiscount > product.price.current) {
+            <span class="old-price"
+              >{{ product.price.beforeDiscount }} {{ product.price.currency }}</span
+            >
+          }
+        </div>
+        <button type="button" (click)="addToCart()" [disabled]="product.stock === 0 || isAdding()">
+          @if (isAdding()) {
+            Adding...
+          } @else if (product.stock === 0) {
+            Out of Stock
+          } @else {
+            Add to Cart
+          }
+        </button>
+      </div>
+    </div>
+  </article>
+}

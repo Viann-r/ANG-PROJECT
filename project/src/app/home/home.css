@@ -1,0 +1,370 @@
+/* ===== HERO: BEST PRICES ===== */
+.best-prices {
+  width: 100%;
+  min-height: 480px;
+  background-image: url(https://media.istockphoto.com/id/2092927558/photo/a-laptop-computer-decor-and-space-on-a-white-table-with-a-blurred-background-of-a-bright.jpg?s=612x612&w=0&k=20&c=kuFr5iqph2oc7mxsoAcxfPtdEmXTm4SdUksQkBETMKU=);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 clamp(20px, 10vw, 200px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* shared class – no longer needs its own margin */
+.b-p-v {
+}
+
+.bp {
+  width: 120px;
+  height: 24px;
+  background-color: #ff3333;
+  color: white;
+  font-size: 20px;
+  text-align: center;
+}
+
+.ip {
+  margin: 16px 0 0;
+  max-width: min(500px, 100%);
+  font-size: clamp(28px, 5vw, 70px);
+  line-height: 1.1;
+}
+
+.gm {
+  font-size: clamp(15px, 2vw, 20px);
+  margin-top: 20px;
+}
+
+.shn {
+  width: 200px;
+  height: 40px;
+  margin-top: 24px;
+  border: 1px solid #751fff;
+  border-radius: 30px;
+  background-color: #751fff;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+a {
+  color: black;
+  text-decoration: none;
+}
+
+/* ===== PROMO CARDS ===== */
+.r-p-parent {
+  overflow: hidden;
+}
+
+.r-p {
+  max-width: var(--width);
+  width: 100%;
+  height: 458px;
+  margin: 40px auto 0;
+  gap: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.red {
+  background-image: url(https://static.wixstatic.com/media/c22c23_e140bfa8cd6f4cb2ac5ee6e204f64073~mv2.jpg/v1/fill/w_875,h_585,al_t,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/c22c23_e140bfa8cd6f4cb2ac5ee6e204f64073~mv2.jpg);
+  background-size: cover;
+}
+.purple {
+  background-image: url(https://static.wixstatic.com/media/c837a6_d84a631864a442a496670bc2d787c6a0~mv2.jpg/v1/fill/w_875,h_585,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/c837a6_d84a631864a442a496670bc2d787c6a0~mv2.jpg);
+  background-size: cover;
+}
+
+.red,
+.purple {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.r-p-v {
+  margin-left: clamp(24px, 5%, 70px);
+}
+
+.r-p-1 {
+  margin-top: 80px;
+  font-size: 20px;
+  color: white;
+}
+
+.r-p-2 {
+  color: white;
+  font-size: clamp(32px, 4vw, 60px);
+  max-width: 250px;
+  margin: 0;
+  margin-left: clamp(24px, 5%, 70px);
+}
+
+.r-p-3 {
+  color: white;
+  font-size: clamp(16px, 2vw, 23px);
+  margin-top: 10px;
+}
+
+.r-p-4 {
+  width: 150px;
+  height: 40px;
+  border: 1px solid white;
+  background-color: white;
+  border-radius: 20px;
+  font-size: 17px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+/* ===== SHORT INFO STRIP ===== */
+.short-info {
+  max-width: var(--width);
+  width: 100%;
+  margin: 40px auto 0;
+  padding: 0 16px;
+  box-sizing: border-box;
+  min-height: 120px;
+  background-color: white;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 24px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.info-text {
+  font-size: clamp(13px, 1.5vw, 20px);
+}
+
+.info-1,
+.info-2,
+.info-3,
+.info-4 {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+}
+
+.svg-shi {
+  width: clamp(32px, 4vw, 50px);
+  flex-shrink: 0;
+}
+
+/* ===== TABLET PROMO ===== */
+.tablet {
+  position: relative;
+  max-width: var(--width);
+  width: 100%;
+  height: 620px;
+  background-color: var(--main-color);
+  margin: 40px auto 0;
+  background-image: url(https://warmthone.com/cdn/shop/files/dffd8b778d66f00b4e568f57cf5d93733eedead83cca2-REeso8_fw1200.jpg?v=1671647383&width=1500);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 62%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.t-l {
+  /* positioning handled by flex parent padding-left */
+}
+
+.su {
+  font-size: 30px;
+  margin: 0;
+}
+
+.os {
+  font-size: 28px;
+  max-width: 260px;
+  margin: 0;
+}
+
+.d {
+  font-size: 100px;
+  line-height: 1;
+  margin: 0;
+}
+
+.ta {
+  font-size: 18px;
+  color: #666;
+  margin: 0;
+}
+
+.sh-t {
+  width: 170px;
+  height: 50px;
+  margin-top: 16px;
+  background-color: var(--accent-color);
+  color: var(--main-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.red-circle {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background-color: #ff3333;
+  border-radius: 50%;
+  top: 40px;
+  left: 55%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bp-r {
+  color: var(--main-color);
+  text-align: center;
+  transform: rotate(20deg);
+  font-size: 30px;
+  margin: 0;
+  width: 100px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 1024px) {
+  .tablet {
+    padding-left: 55%;
+  }
+
+  .red-circle {
+    left: 48%;
+  }
+}
+
+@media (max-width: 780px) {
+  /* Hero */
+  .best-prices {
+    min-height: 320px;
+    padding: 40px clamp(16px, 6vw, 80px);
+  }
+
+  /* Promo cards – stack vertically */
+  .r-p {
+    height: auto;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0 16px;
+  }
+
+  .red,
+  .purple {
+    height: 280px;
+  }
+
+  .r-p-1 {
+    margin-top: 40px;
+  }
+
+  /* Short info – wrap to 2 columns */
+  .short-info {
+    gap: 16px;
+    justify-content: flex-start;
+    padding: 16px;
+  }
+
+  .info-1,
+  .info-2,
+  .info-3,
+  .info-4 {
+    gap: 10px;
+    width: calc(50% - 8px);
+  }
+
+  /* Tablet promo – show text on top of image */
+  .tablet {
+    padding-left: 52%;
+    height: 380px;
+  }
+
+  .red-circle {
+    width: 100px;
+    height: 100px;
+    left: 45%;
+    top: 24px;
+  }
+
+  .d {
+    font-size: 64px;
+  }
+
+  .su {
+    font-size: 22px;
+  }
+
+  .os {
+    font-size: 20px;
+  }
+
+  .bp-r {
+    font-size: 20px;
+    width: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Promo cards */
+  .red,
+  .purple {
+    height: 240px;
+  }
+
+  /* Short info – full width each */
+  .info-1,
+  .info-2,
+  .info-3,
+  .info-4 {
+    width: 100%;
+  }
+
+  /* Tablet promo – hide background, show text normally */
+  .tablet {
+    background-image: none;
+    background-color: #f4f4f4;
+    height: auto;
+    padding: 40px 24px;
+    align-items: flex-start;
+  }
+
+  .red-circle {
+    position: static;
+    transform: none;
+    width: 90px;
+    height: 90px;
+    margin-bottom: 16px;
+  }
+
+  .bp-r {
+    transform: rotate(20deg);
+    font-size: 18px;
+  }
+
+  .d {
+    font-size: 64px;
+  }
+}

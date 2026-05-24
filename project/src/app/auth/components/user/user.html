@@ -1,0 +1,134 @@
+
+<div class="account-page">
+    <aside class="account-sidebar">
+        @if (userData(); as user) {
+            <div class="sidebar-user">
+                <img [src]="user.avatar" [alt]="user.firstName">
+                <h3 class="name-t">{{ user.firstName }} {{ user.lastName }}</h3>
+                <p class="email-t">{{ user.email }}</p>
+            </div>
+        }
+
+        <div class="sidebar-menu">
+            <button type="button" [class.active]="activeSection() === 'profile'" (click)="showProfile()">Profile</button>
+            <button type="button" [class.active]="activeSection() === 'favorites'" (click)="showFavorites()">Favorite Products</button>
+            <button type="button" [class.active]="activeSection() === 'orders'" (click)="showOrders()">Orders</button>
+            <button type="button" [class.active]="activeSection() === 'settings'" (click)="showSettings()">Settings</button>
+        </div>
+        <button class="logoutBtn" type="button" (click)="logOut()">Log out</button>
+    </aside>
+    <div class="account-contect">
+        @if (userData(); as user) {
+            @if (activeSection() === 'profile') {
+                <div class="content-header">
+                    <h2>profile information</h2>
+                    @if (user.verified) {
+                        <span class="badge verified">Verified</span>
+                    } @else {
+                        <span class="badge not-verified">Not Verified</span>
+                    }
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span>First name</span>
+                        <strong>{{ user.firstName }}</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>Last name</span>
+                        <strong>{{ user.lastName }}</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Email</span>
+                        <strong>{{ user.email }}</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>Phone</span>
+                        <strong>{{ user.phone }}</strong>
+                    </div>
+
+                   <div class="info-item">
+                        <span>Age</span>
+                        <strong>{{ user.age }}</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>gender</span>
+                        <strong>{{ user.gender }}</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>address</span>
+                        <strong>{{ user.address }}</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>zipcode</span>
+                        <strong>{{ user.zipcode }}</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>role</span>
+                        <strong>{{ user.role }}</strong>
+                    </div>
+
+                </div>
+            }
+            @if (activeSection() === 'favorites') {
+                <div class="empty-section">
+                        <h2>Favorite Products</h2>
+                <p>Your favorite products will appear here.</p>
+                </div>
+            }
+            @if (activeSection() === 'orders') {
+                <div class="empty-section">
+                    <h2>Orders</h2>
+                    <p>Your purchased products will appear here.</p>
+                </div>
+            }
+            @if (activeSection() === 'settings') {
+                <div class="active-section">
+                    <div class="content-header">
+                        <h2>Settings</h2>
+                    </div>
+                    @if (!activeSettingsForm()) {
+                        <div class="settings-actions">
+                            <button type="button" (click)="showEditProfileForm()">edit profile</button>
+                            <button type="button" (click)="showPasswordForm()">change password</button>
+                        </div>
+                    }
+                    @if (activeSettingsForm() === 'profile') {
+                        <form class="settings-form" (ngSubmit)="updateProfile()" #profileForm="ngForm">
+                            <h2>Edit Profile</h2>
+                            <input type="text" name="firstName" placeholder="First Name" required [(ngModel)]="editProfile.firstName">
+                            <input type="text" name="lastName" placeholder="Last Name" required [(ngModel)]="editProfile.lastName">
+                            <input type="number" name="age" placeholder="age" required [(ngModel)]="editProfile.age">
+                            <input type="text" name="phone" placeholder="phone" required [(ngModel)]="editProfile.phone">
+                            <input type="text" name="address" placeholder="address" required [(ngModel)]="editProfile.address">
+                            <input type="text" name="zipcode" placeholder="zipcode" required [(ngModel)]="editProfile.zipcode">
+                            <input type="url" name="avatar" placeholder="avatar URL" required [(ngModel)]="editProfile.avatar">
+                            <select name="gender" required [(ngModel)]="editProfile.gender">
+                                <option value="MALE">Male</option>
+                                <option value="FEMALE">Female</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                            @if (profileMessage()) {
+                                <p class="form-message">{{ profileMessage() }}</p>
+                            }
+                            <button type="submit" [disabled]="profileForm.invalid">save</button>
+                        </form>
+                    }
+                    @if (activeSettingsForm() === 'password') {
+                        <form class="settings-form" (ngSubmit)="changePassword()" #passwordForm="ngForm">
+                            <h2>change password</h2>
+                            <input type="password" name="oldPassword" placeholder="old password" required [(ngModel)]="passwordData.oldPassword">
+                            <input type="password" name="newPassword" placeholder="new password" required minlength="8" maxlength="30" [(ngModel)]="passwordData.newPassword">
+                            @if (passwordMessage()) {
+                                <p class="form-message">{{ passwordMessage() }}</p>
+                            }
+                            <button type="submit" [disabled]="passwordForm.invalid">change password</button>
+                        </form>
+                    }
+                </div>
+            }
+        } @else {
+            <p>Loading profile...</p>
+        }
+    </div>
+</div>

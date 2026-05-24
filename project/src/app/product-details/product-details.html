@@ -1,0 +1,75 @@
+<section class="details-page">
+  <div class="details-container">
+    <a class="back-link" routerLink="/products">Back to products</a>
+
+    @if (product(); as item) {
+      <div class="details-layout">
+        <div class="gallery">
+          <img [src]="selectedImage() || item.thumbnail" [alt]="item.title" />
+          @if (item.images?.length) {
+            <div class="thumbs">
+              @for (image of item.images; track image) {
+                <img
+                  [src]="image"
+                  [alt]="item.title"
+                  (click)="selectedImage.set(image)"
+                  [class.active-thumb]="selectedImage() === image"
+                />
+              }
+            </div>
+          }
+        </div>
+
+        <div class="details-info">
+          <span class="category">{{ item.category?.name }}</span>
+          <h1>{{ item.title }}</h1>
+          <p>{{ item.description }}</p>
+
+          <div class="detail-meta">
+            <div>
+              <span>Brand</span>
+              <strong>{{ item.brand }}</strong>
+            </div>
+            <div>
+              <span>Rating</span>
+              <strong class="rating-display">
+                <span class="stars">
+                  @for (s of [1, 2, 3, 4, 5]; track s) {
+                    <span
+                      [class.star-filled]="s <= item.rating"
+                      [class.star-half]="s - 0.5 <= item.rating && s > item.rating"
+                      >★</span
+                    >
+                  }
+                </span>
+                {{ item.rating.toFixed(1) }}
+              </strong>
+            </div>
+            <div>
+              <span>Warranty</span>
+              <strong>{{ item.warranty }} years</strong>
+            </div>
+            <div>
+              <span>Stock</span>
+              <strong>{{ item.stock }}</strong>
+            </div>
+          </div>
+
+          <div class="buy-row">
+            <div>
+              <strong>{{ item.price.current }} {{ item.price.currency }}</strong>
+              @if (item.price.beforeDiscount > item.price.current) {
+                <span>{{ item.price.beforeDiscount }} {{ item.price.currency }}</span>
+              }
+            </div>
+            <button type="button" (click)="addToCart()" [disabled]="item.stock === 0 || isAdding()">
+              {{ isAdding() ? 'Adding...' : 'Add to cart' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="loading">Loading product...</div>
+    }
+  </div>
+</section>

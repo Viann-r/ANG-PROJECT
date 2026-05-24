@@ -1,0 +1,75 @@
+.auth-page {
+    min-height: 70vh;
+    display: grid;
+    place-items: center;
+    padding: 40px 16px;
+    background: #f4f4f4;
+}
+
+.form {
+    width: min(100%, 480px);
+    background: white;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    padding: 28px;
+}
+
+.form > span {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+h1 {
+    margin: 6px 0 20px;
+    font-size: 32px;
+}
+
+form,
+label {
+    display: flex;
+    flex-direction: column;
+}
+
+form {
+    gap: 14px;
+}
+
+label {
+    gap: 8px;
+    font-weight: 700;
+}
+
+input {
+    height: 46px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    padding: 0 12px;
+    font: inherit;
+}
+
+h3 {
+    margin: -6px 0 0;
+    color: #b00020;
+    font-size: 14px;
+}
+
+button {
+    height: 46px;
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
+    background: var(--accent-color);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.h a {
+    color: var(--accent-color);
+    font-weight: 700;
+    text-decoration: none;
+}

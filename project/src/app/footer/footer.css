@@ -1,0 +1,128 @@
+.bcg {
+    width: 100%;
+    height: 300px;
+    background-color: white;
+}
+.s {
+    width: 100%;
+    height: 450px;
+    background-color: var(--text-color);
+    background-image: url(https://cdn.mos.cms.futurecdn.net/59ETpbimvEV6PLjrBVECTH.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: right;
+}
+.s-l {
+    color: var(--main-color);
+    margin-left: 150px;
+}
+.nh {
+    font-size: 35px;
+    width: 300px;
+    padding-top: 90px;
+}
+
+.uc {
+    font-size: 17px;
+}
+
+.gt {
+    width: 200px;
+    height: 50px;
+    background-color: var(--main-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 30px;
+    color: var(--accent-color);
+    font-size: 22px;
+    margin-top: 30px;
+}
+
+.paying {
+    background-color: var(--main-color);
+    height: 230px;
+}
+
+
+.bottom {
+    height: 50px;
+    background-color: var(--bcg-color);
+}
+
+.b-p {
+    text-align: center;
+    font-size: 19px;
+    padding-top: 14px;
+}
+a {
+    text-decoration: none;
+    color: var(--accent-color);
+}
+
+.paying {
+    display: flex;
+    flex-direction: column
+}
+.wa {
+    color: rgb(76, 76, 76);
+    text-align: center;
+    padding-top: 20px;
+    font-size: 17px;
+}
+.cards-paying {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    list-style: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.caards {
+    width: 70px;
+}
+
+
+@media (max-width: 780px) {
+    .burgerBtn {
+        display: flex;
+    }
+    app-navigation {
+        display: none;
+    }
+    app-mob-nav {
+        display: flex;
+    }
+    .l-c {
+        width: 150px;
+    }
+    .s {
+        height: 230px;
+    }
+    .s-l {
+        margin-left: 50px;
+    }
+    .nh {
+        font-size: 27px;
+        width: 240px;
+        padding-top: 30px;
+    }
+    .gt {
+        margin-top: 10px;
+        width: 160px;
+    }
+    .cards-paying {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .s-l {
+        color: var(--accent-color);
+    }
+    .caards {
+        width: 50px;
+    }
+    .cards-paying {
+        gap: 15px;
+    }
+}

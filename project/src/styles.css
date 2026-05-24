@@ -1,0 +1,36 @@
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --main-color: white;
+  --text-color: black;
+  --accent-color: #751fff;
+  --bcg-color: #e8e8e8;
+  --width: 1420px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bcg-color);
+  color: var(--text-color);
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+@media (max-width: 780px) {
+  :root {
+    --width: 750px;
+  }
+}

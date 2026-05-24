@@ -1,0 +1,174 @@
+<div class="cart-section">
+    <div class="container">
+        <div class="cart-header">
+            <div class="title">
+                <span>Shopping Cart</span>
+                <h1>Your selected products</h1>
+                
+            </div>
+            @if (cartService.items().length > 0) {
+                <button class="delete-all-btn" type="button" (click)="deleteAll()" [disabled]="cartService.loading()">Delete all</button>
+            }
+        </div>
+        @if (completedOrder) {
+            <div class="order-complete">
+                <h2>Order completed</h2>
+                <p>Your checkout was sent to EverREST successfully.</p>
+                <div>
+                    <span>Products</span>
+                    <strong>{{ completedOrder.products }}</strong>
+                </div>
+                <div>
+                    <span>Total quantity</span>
+                    <strong>{{ completedOrder.quantity }}</strong>
+                </div>
+                <div>
+                    <span>Total paid</span>
+                    <strong>{{ completedOrder.total }} GEL</strong>
+                </div>
+                <a routerLink="/products">Continue shopping</a>
+            </div>
+        } @else if (cartService.loading() && cartService.items().length === 0) {
+            <div class="empty-cart"><h2>Loading cart...</h2></div>
+        } @else if (!cartService.loading() && cartService.items().length === 0) {
+            <div class="empty-cart">
+                <h2>your cart is empty</h2>
+                <p>Add products from the catalog and they will appear here.</p>
+                <a routerLink="/products">Go to products</a>
+            </div>
+        } @else {
+            <div class="cart-layout">
+                <div class="cart-main">
+                    <div class="cart-items">
+                        @for (item of cartService.items(); track item.productId) {
+                            <article class="cart-item">
+                                <div class="product-image">
+                                    @if (item.product?.thumbnail) {
+                                        <img [src]="item.product.thumbnail" [alt]="item.product.title">
+                                    }
+                                </div>
+                                <div class="product-info">
+                                    <span>{{ item.product?.category?.name || 'Product' }}</span>
+                                    <h2>{{ item.product?.title || item.productId }}</h2>
+                                    <p>{{ item.product?.brand || 'Unknown brand' }}</p>
+                                </div>
+                                <div class="quantity-controls">
+                                    <button type="button" (click)="decrease(item)" [disabled]="cartService.loading()">-</button>
+                                    <strong>{{ item.quantity }}</strong>
+                                    <button type="button" (click)="increase(item)" [disabled]="cartService.loading()">+</button>
+                                </div>
+                                <div class="item-price">
+                                    <strong>{{ item.pricePerQuantity }} GEL</strong>
+                                    @if (item.beforeDiscountPrice > item.pricePerQuantity) {
+                                        <span>{{ item.beforeDiscountPrice }} GEL</span>
+                                    }
+                                </div>
+                                <button class="delete-btn" type="button" (click)="deleteItem(item.productId)" [disabled]="cartService.loading()">Delete</button>
+                            </article>
+                        }
+                    </div>
+                    @if (showCheckoutForm) {
+                        <div class="checkout-panel">
+                            <div class="checkout-title">
+                                <span>Checkout</span>
+                                <h2>Delivery and payment</h2>
+                            </div>
+                            <div class="checkout-grid">
+                                <form class="checkout-card" (ngSubmit)="saveAddress(addressForm.valid)" #addressForm="ngForm">
+                                    <div class="form-heading">
+                                        <div class="form-heading-d">
+                                            <span>Step 1</span>
+                                            <h3>Delivery address</h3>
+                                        </div>
+                                        @if (addressFormSaved) {
+                                            <strong>Saved</strong>
+                                        }
+                                    </div>
+                                    <label>Full name
+                                        <input type="text" name="fullName" placeholder="Viktoria Petukina" [(ngModel)]="deliveryData.fullName" (ngModelChange)="markAddressChanged()" required>
+                                    </label>
+                                    <label>Phone
+                                        <input type="tel" name="phone" placeholder="+995 555 12 34 56" [(ngModel)]="deliveryData.phone" (ngModelChange)="markAddressChanged()" required>
+                                    </label>
+                                    <div class="form-row">
+                                        <label>City
+                                            <input type="text" name="city" placeholder="Tbilisi" [(ngModel)]="deliveryData.city" (ngModelChange)="markAddressChanged()" required>
+                                        </label>
+                                        <label>Zip code
+                                            <input type="text" name="zipCode" placeholder="0105" [(ngModel)]="deliveryData.zipCode" (ngModelChange)="markAddressChanged()" required>
+                                        </label>
+                                    </div>
+                                    <label>Street address
+                                        <input type="text" name="address" placeholder="Street, building, apartment" [(ngModel)]="deliveryData.address" (ngModelChange)="markAddressChanged()" required>
+                                    </label>
+                                    <button type="submit">Save address</button>
+                                </form>
+                                <form class="checkout-card payment-card" (ngSubmit)="savePayment(paymentForm.valid)" #paymentForm="ngForm">
+                                    <div class="form-heading">
+                                        <div class="form-heading-d">
+                                            <span>Step 2</span>
+                                            <h3>Payment Card</h3>
+                                        </div>
+                                        @if (paymentFormSaved) {
+                                            <strong>Saved</strong>
+                                        }
+                                    </div>
+                                    <div class="card-preview">
+                                        <span>{{ paymentData.cardName || 'CARD HOLDER' }}</span>
+                                        <strong>{{ paymentData.cardNumber || '0000 0000 0000 0000' }}</strong>
+                                        <small>{{ paymentData.expiry || 'MM/YY' }}</small>
+                                    </div>
+                                    <label>Name on card
+                                        <input type="text" name="cardName" placeholder="Viktoria Petukina" [(ngModel)]="paymentData.cardName" (ngModelChange)="markPaymentChanged()" required>
+                                    </label>
+                                    <label>Card number
+                                        <input type="text" name="cardNumber" placeholder="0000 0000 0000 0000" inputmode="numeric" maxlength="19" [(ngModel)]="paymentData.cardNumber" (ngModelChange)="formatCardNumber()" required>
+                                    </label>
+                                    <div class="form-row">
+                                        <label>Expiry
+                                            <input type="text" name="expiry" placeholder="MM/YY" inputmode="numeric" maxlength="5" [(ngModel)]="paymentData.expiry" (ngModelChange)="formatExpiry()" required>
+                                        </label>
+                                        <label>CVV
+                                            <input type="password" name="cvv" placeholder="123" inputmode="numeric" maxlength="3" [(ngModel)]="paymentData.cvv" (ngModelChange)="formatCvv()" required>
+                                        </label>
+                                    </div>
+                                    <button type="submit">Save Card</button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <aside class="summary">
+                    <h2>Order summary</h2>
+                    <div class="products-d">
+                        <span>Products</span>
+                        <strong>{{ cartService.cart()?.total?.products }}</strong>
+                    </div>
+                    <div class="total-d">
+                        <span>Total quantity</span>
+                        <strong>{{ cartService.totalQuantity() }}</strong>
+                    </div>
+                    <div class="total-row">
+                        <span>Total</span>
+                        <strong>{{ cartService.totalPrice() }} GEL</strong>
+                    </div>
+                    @if (!showCheckoutForm) {
+                        <button type="button" (click)="openCheckoutForm()" [disabled]="cartService.loading()">Checkout</button>
+                    } @else {
+                        <div class="checkout-status">
+                            <div [class.done]="addressFormSaved">
+                                <span>Address</span>
+                                <strong>{{ addressFormSaved ? 'Ready' : 'Required' }}</strong>
+                            </div>
+                            <div [class.done]="paymentFormSaved">
+                                <span>Payment</span>
+                                <strong>{{ paymentFormSaved ? 'Ready' : 'Required' }}</strong>
+                            </div>
+                        </div>
+                        <button type="button" (click)="checkout()" [disabled]="cartService.loading() || !addressFormSaved || !paymentFormSaved">Place order</button>
+                    }
+                </aside>
+            </div>
+        }
+    </div>
+</div>

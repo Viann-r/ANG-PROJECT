@@ -1,0 +1,25 @@
+<app-navigation class="vis"></app-navigation>
+<app-mob-nav id="mobNav" [class.open]="isMenuOpen()" (isClicked)="menuToggle()"></app-mob-nav>
+
+<div class="t-l-c">
+  <button
+    class="burgerBtn"
+    (click)="menuToggle()"
+    [class.openedMenu]="isMenuOpen()"
+    aria-label="Toggle menu"
+  >
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
+  <a class="brand-link" routerLink="/home"><h1>TechShed</h1></a>
+  <div class="l-c">
+    <button class="log-in svgBtn" [routerLink]="authService.isLoggedIn() ? '/profile' : '/log-in'">
+      <img class="s-login svg-lc" src="svg/circle-user-solid-full.svg" alt="" />
+      {{ authService.isLoggedIn() ? 'Profile' : 'Log In' }}
+    </button>
+    <button class="cart svgBtn" routerLink="/cart">
+      <img class="s-cart svg-lc" src="svg/cart-shopping-solid-full.svg" alt="" />
+    </button>
+  </div>
+</div>

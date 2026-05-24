@@ -1,0 +1,53 @@
+<div class="auth-page">
+<div class="form">
+    <span>Welcome back</span>
+    <h2>Log In</h2>
+    <form (ngSubmit)="onSubmit()" #signInForm="ngForm" novalidate>
+        <label>
+            Email
+            <input 
+            type="email"
+            name="email"
+            placeholder="Enter email"
+            autocomplete="email"
+            [(ngModel)]="signInData.email"
+            #emailInput="ngModel"
+            required
+            email
+            >
+        </label>
+
+        @if (emailInput.touched && emailInput.hasError('required')) {
+            <h3>Email is required</h3>
+        } @else if (emailInput.touched && emailInput.hasError('email')) {
+            <h3>Enter a valid email</h3>
+        }
+
+        <label>
+            Password
+            <input 
+            type="password"
+            name="password"
+            placeholder="Enter password"
+            autocomplete="current-password"
+            [(ngModel)]="signInData.password"
+            #passwordInput="ngModel"
+            required
+            minlength="8"
+            >
+        </label>
+
+        @if (passwordInput.touched && passwordInput.hasError('required')) {
+            <h3>Enter password</h3>
+        } @else if (passwordInput.touched && passwordInput.hasError('minlength')) {
+            <h3>Password must be at least 8 characters</h3>
+        }
+
+        <button type="submit" [disabled]="signInForm.invalid">Sign In</button>
+        <div class="signin">
+            <a routerLink="/sign-in">Create account</a>
+        </div>
+    </form>
+
+</div>
+</div>
